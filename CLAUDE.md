@@ -4,6 +4,8 @@ This file sits at the repo root because Claude Code only loads it from here. Eve
 
 **Read first:** `Docs/Decisions_and_Conventions.md` (decisions, roadmap, working rules). Doc index: `Docs/README.md`.
 
+**Start of every session:** remind Florian of each item under "Waiting on Florian" in that doc, until he has done it. He asked for this explicitly.
+
 ## Working rules
 - Florian (the owner) reviews everything. Nothing is committed, pushed or merged without his validation. He is learning game development: explain the *why* and the game-dev paradigm behind each change, in detail.
 - C++ first. Blueprint only for small wiring, Data Assets and AnimBP.

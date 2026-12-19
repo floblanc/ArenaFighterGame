@@ -19,6 +19,18 @@ Last update: 2026-12-19.
 - Accuracy: Florian's compiler and automated tests are the ground truth. Engine API claims need a source (versioned Epic docs, or the engine headers when the PC is linked); otherwise say "uncertain". Editor steps are marked "to verify", and Florian confirms with screenshots.
 - Repo: github.com/floblanc/ArenaFighterGame. Working branch: `feature/sim-foundation`, based on PR #1. PR #2 is archived as branch `archive/cursor-transcripts`.
 - All docs live in `Docs/` (index: [README.md](README.md)). Design docs are reviewed in pull requests before any code.
+- Every session starts by reminding Florian of the items in "Waiting on Florian" below, until they're done.
+
+## Waiting on Florian
+- **Review PR #3** (simulation foundation design, `Docs/Design/Sim_Foundation.md`): comment, and answer the 8 open questions Q1 to Q8 in Part 7. Opened 2026-12-19.
+
+## Assets (`.uasset`, `.umap`) and backup
+- **Git LFS on GitHub is the backup** for Content. GitHub Free quota: 10 GiB LFS storage and 10 GiB download bandwidth per month. Each saved version of a binary counts in full, and a full clone downloads all current LFS files.
+- **Only Florian commits Content**, from his PC, in commits of their own (for example `Content: add DA_Fighter_Default`). Claude never commits Content from the cloud, where LFS files are only pointers.
+- **Push work in progress often** on a branch: GitHub only protects what's pushed.
+- **Set the GitHub LFS budget to $0**, so going over the quota blocks for the month instead of billing. Check usage from time to time.
+- Second local backup (external or cloud drive): optional, decided later.
+- Known issue: 751 Content files (~1.2 GB) were committed as normal git files before the LFS rule existed. They are fixed in roadmap step 3, and the history is cleaned before merging to `master` (see Roadmap).
 
 ## Architecture decisions
 1. **Combat authority is a custom deterministic simulation, not GAS.** GAS gets removed completely: the ability system component, the AttributeSet, GA/GE assets, the attribute-based HUD, and the Lyra InputTag layer.
@@ -38,6 +50,8 @@ Last update: 2026-12-19.
 1. Short design doc for the simulation foundation, validated by Florian: [Design/Sim_Foundation.md](Design/Sim_Foundation.md) (in review).
 2. Foundation: integer math, input and history, match simulation and subsystem, posture and light attack moved over, components reduced to display, determinism test.
 3. Cleanup: remove GAS, the dead character code (roll, tech, buffer, charge) and the template assets; one `Fighter` class.
+   - Content: Florian deletes unused content in the editor (StarterContent, templates, tutorial, duplicated mannequin folders), then runs `git add --renormalize .` on his PC to move the remaining assets into LFS.
+   - Then, before merging to `master`: merge the work, delete the old branches, clean the history with `git lfs migrate` (rewrites history, needs a force-push, run on Florian's PC with exact steps from Claude).
 4. Movement in the simulation.
 5. Vertical slice: hitboxes and hurtboxes, hit and block matched by posture, hitstun.
 6. Local splitscreen 1v1.
